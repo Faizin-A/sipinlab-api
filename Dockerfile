@@ -1,9 +1,9 @@
 # Dockerfile untuk deploy SIPINLAB API ke Render (paket gratis)
-FROM php:8.3-apache
+FROM php:8.4-apache
 
 # 1. Paket sistem dan ekstensi PHP yang diperlukan Laravel + MySQL
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        git unzip libzip-dev libicu-dev ca-certificates \
+    git unzip libzip-dev libicu-dev ca-certificates \
     && docker-php-ext-install pdo_mysql zip intl bcmath \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
